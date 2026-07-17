@@ -120,11 +120,17 @@ bkt pr list --mine --json | jq '.pull_requests[].title'
 
 ### Raw API escape hatch
 
-For endpoints without a dedicated command:
+For endpoints without a dedicated command. Supports both relative paths and absolute URLs:
 
 ```bash
+# Relative path (works on most instances)
 bkt api /rest/api/1.0/projects --param limit=100 --json
+
+# Absolute URL (recommended; avoids path-join issues on some DC versions)
+bkt api https://bitbucket.example.com/rest/api/1.0/projects --param limit=100 --json
 ```
+
+If relative paths return 500 on your Data Center instance, use absolute URLs. See [other](rules/other.md) for full details and troubleshooting.
 
 ## Global Flags
 
